@@ -1,0 +1,36 @@
+{% extends 'base.html' %} {% block content %}
+
+<main class="container">
+  <div class="row">
+    <section class="col-md-4 offset-md-4 mt-5">
+      <h1>{{ task.user }}</h1>
+      <p>Verifica los datos</p>
+      {{ error }}
+
+      <form method="POST" class="card card-body mb-3">
+        {% csrf_token %} {{ form }}
+        <button type="submit" class="btn btn-primary">Actualizar</button>
+      </form>
+
+      {% if not task.datecomplete %}
+      <form
+        action="{% url 'complete_task' task.id %}"
+        method="POST"
+        class="card card-body mb-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">Completado</button>
+      </form>
+      {% endif %}
+
+      <form
+        action="{% url 'delete_task' task.id %}"
+        method="POST"
+        class="card card-body">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+{% endblock %}
