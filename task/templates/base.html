@@ -13,74 +13,84 @@
       integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
       crossorigin="anonymous" />
     <!--Importacion de style.css-->
-      {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
   <body>
-   <nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">AgendaVolt</a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="offcanvas"
-      data-bs-target="#offcanvasNavbar"
-      aria-controls="offcanvasNavbar"
-      aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div
-      class="offcanvas offcanvas-end"
-      tabindex="-1"
-      id="offcanvasNavbar"
-      aria-labelledby="offcanvasNavbarLabel">
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">AgendaVolt</h5>
+    <!--Inicio de barra de navegacion-->
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">AgendaVolt</a>
         <button
+          class="navbar-toggler"
           type="button"
-          class="btn-close"
-          data-bs-dismiss="offcanvas"
-          aria-label="Close"></button>
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasNavbar"
+          aria-controls="offcanvasNavbar"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="offcanvas offcanvas-end"
+          tabindex="-1"
+          id="offcanvasNavbar"
+          aria-labelledby="offcanvasNavbarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+              AgendaVolt
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item">
+                <a href="/" class="nav-link mx-lg-2 active" aria-current="page"
+                  >Inicio</a
+                >
+              </li>
+              {% if user.is_authenticated %}
+              <li class="nav-item">
+                <a href="{% url 'task' %}" class="nav-link mx-lg-2"
+                  >Tareas pendientes</a
+                >
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'task_completed' %}" class="nav-link mx-lg-2"
+                  >Tareas completadas</a
+                >
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'create_task' %}" class="nav-link mx-lg-2"
+                  >Agenda ya</a
+                >
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'logout' %}" class="nav-link mx-lg-2"
+                  >Cerrar sesión</a
+                >
+              </li>
+              {% else %}
+              <li class="nav-item">
+                <a href="{% url 'signup' %}" class="nav-link mx-lg-2"
+                  >Iniciar sesión</a
+                >
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'signin' %}" class="nav-link mx-lg-2"
+                  >Registrarse</a
+                >
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="offcanvas-body">
-        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-          <li class="nav-item">
-            <a href="/" class="nav-link mx-lg-2 active" aria-current="page"
-              >Inicio</a
-            >
-          </li>
-          {% if user.is_authenticated %}
-          <li class="nav-item">
-            <a href="{% url 'task' %}" class="nav-link mx-lg-2"
-              >task pendientes</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="{% url 'task_completed' %}" class="nav-link mx-lg-2"
-              >task completed</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="{% url 'create_task' %}" class="nav-link mx-lg-2"
-              >create task</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="{% url 'logout' %}" class="nav-link mx-lg-2">logout</a>
-          </li>
-          {% else %}
-          <li class="nav-item">
-            <a href="{% url 'signup' %}" class="nav-link mx-lg-2">signup</a>
-          </li>
-          <li class="nav-item login-button">
-            <a href="{% url 'signin' %}" class="nav-link mx-lg-2">signin</a>
-          </li>
-          {% endif %}
-        </ul>
-      </div>
-    </div>
-  </div>
-</nav>
+    </nav>
+    <!--Fin de barra de navegacion-->
 
     {% block content %} {% endblock %}
     <!--Boostrap JS-->

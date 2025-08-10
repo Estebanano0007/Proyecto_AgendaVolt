@@ -18,17 +18,116 @@
   <body>
     {% extends 'base.html' %} {% block content %}
 
-    <main class="container py-5">
-      <section class="card card-body">
-        <h1 class="display-1 text-center">Vision Segura</h1>
-        <p>{% lorem 1 b random %}</p>
-      </section>
-    </main>
+    <header class="masthead">
+      <div class="container">
+        <div class="masthead-heading text-uppercase">Visión Segura</div>
+        <div class="masthead-subheading">
+          La organización más confiable en todo el suroeste, con más de 5 años
+          de experiencia en reparación e instalación de cámaras; agenda tu
+          reparación en minutos.
+        </div>
+      </div>
+      <div class="d-flex justify-content-center">
+        <a class="btn btn-primary btn-dark mx-2 w-25" href="/signin/"
+          >Iniciar sesión</a
+        >
+        <a class="btn btn-primary btn-secondary mx-2 w-25" href="/signup/"
+          >Registrarse</a
+        >
+      </div>
+    </header>
 
-    <div class="text-center">
-      <a class="btn btn-primary btn-dark" href="/signin/">Iniciar Sesion</a>
-      <a class="btn btn-primary btn-secondary" href="/signup/">Registrase</a>
-    </div>
+    <!--Servicios-->
+
+    <section class="page-section" id="">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-heading text-uppercase">Servicios</h2>
+          <h3 class="section-subheading text-muted">
+            Contamos con personal calificado y certificado para cada necesidad.
+          </h3>
+        </div>
+        <div class="row text-center">
+          <div class="col-md-4">
+            <span class="fa-stack fa-4x">
+              <i class="fas fa-circle fa-stack-2x text-primary"></i>
+              <i class="bi bi-tools display-1 text-primary mb-3"></i>
+            </span>
+            <h4 class="my-3" data-icon="laptop">
+              Reparación Profesional de Cámaras
+            </h4>
+            <p class="text-muted" style="text-align: justify">
+              Diagnóstico y reparación de cámaras de seguridad y sistemas de
+              videovigilancia con repuestos de calidad y técnicos
+              especializados. Recupera el funcionamiento óptimo de tu equipo en
+              el menor tiempo posible.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <span class="fa-stack fa-4x">
+              <i class="fas fa-circle fa-stack-2x text-primary"></i>
+              <i class="fas fa-laptop fa-stack-1x fa-inverse"></i>
+            </span>
+            <h4 class="my-3">Instalación Segura y Garantizada</h4>
+            <p class="text-muted" style="text-align: justify">
+              Servicio de instalación de cámaras y sistemas de seguridad
+              adaptados a tus necesidades. Nuestro equipo se asegura de que todo
+              quede configurado y listo para proteger lo que más te importa.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <span class="fa-stack fa-4x">
+              <i class="fas fa-circle fa-stack-2x text-primary"></i>
+              <i class="fas fa-lock fa-stack-1x fa-inverse"></i>
+            </span>
+            <h4 class="my-3">Venta de Equipos y Accesorios</h4>
+            <p class="text-muted" style="text-align: justify">
+              Amplia gama de cámaras, grabadores, cables, fuentes de poder y
+              accesorios para tu sistema de seguridad. Productos de alta calidad
+              con asesoría personalizada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer-->
+    <footer class="footer py-4">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-4 text-lg-start">
+            Copyright &copy; Your Website 2025
+          </div>
+          <div class="col-lg-4 my-3 my-lg-0">
+            <a
+              class="btn btn-dark btn-social mx-2"
+              href="#!"
+              aria-label="Twitter"
+              ><i class="bi bi-instagram fs-1 text-danger"></i
+            ></a>
+            <a
+              class="btn btn-dark btn-social mx-2"
+              href="#!"
+              aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a
+              class="btn btn-dark btn-social mx-2"
+              href="#!"
+              aria-label="LinkedIn"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="link-dark text-decoration-none me-3" href="#!"
+              >Privacy Policy</a
+            >
+            <a class="link-dark text-decoration-none" href="#!">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--Fin de Footer-->
 
     {% endblock %}
 
@@ -38,6 +137,4 @@
       integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
       crossorigin="anonymous"></script>
   </body>
-
-  <fotter></fotter>
 </html>
